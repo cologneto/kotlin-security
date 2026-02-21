@@ -207,16 +207,27 @@ app.jwt.secret=your-secure-secret-key
 
 ### Database Configuration
 ```properties
-# H2 Database (Development)
-spring.datasource.url=jdbc:h2:mem:securitydb
-spring.datasource.driverClassName=org.h2.Driver
-spring.h2.console.enabled=true
-spring.h2.console.path=/h2-console
+# PostgreSQL Database
+spring.datasource.url=jdbc:postgresql://localhost:5432/security_api
+spring.datasource.username=postgres
+spring.datasource.password=postgres
 
 # Hibernate
-spring.jpa.hibernate.ddl-auto=create-drop
-spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQL10Dialect
 ```
+
+### Setup PostgreSQL
+
+1. Install PostgreSQL (version 12+)
+2. Create database:
+   ```sql
+   CREATE DATABASE security_api;
+   ```
+3. Update credentials in `application.properties`
+4. Run the application - tables will be created automatically
+
+For detailed setup instructions, see [POSTGRESQL_SETUP.md](./POSTGRESQL_SETUP.md)
 
 ## 📝 Example Usage
 

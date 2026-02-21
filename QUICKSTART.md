@@ -5,6 +5,38 @@
 ### Prerequisites
 - Java 21+
 - Gradle 8.0+
+- PostgreSQL 12+
+
+### PostgreSQL Setup
+
+**Windows:**
+```bash
+# Download and install from https://www.postgresql.org/download/windows/
+# During installation, note the password for 'postgres' user
+
+# Create database
+psql -U postgres -c "CREATE DATABASE security_api;"
+```
+
+**macOS:**
+```bash
+# Install with Homebrew
+brew install postgresql
+brew services start postgresql
+
+# Create database
+psql -U postgres -c "CREATE DATABASE security_api;"
+```
+
+**Linux:**
+```bash
+# Install
+sudo apt-get install postgresql postgresql-contrib
+sudo systemctl start postgresql
+
+# Create database
+sudo -u postgres psql -c "CREATE DATABASE security_api;"
+```
 
 ### Clone & Build
 ```bash
@@ -141,12 +173,26 @@ curl -X POST http://localhost:8080/api/auth/change-password \
 
 ## Database Access
 
-Access H2 Console at: `http://localhost:8080/h2-console`
+Access PostgreSQL database:
 
-**Credentials:**
-- JDBC URL: `jdbc:h2:mem:securitydb`
-- Username: `sa`
-- Password: (leave empty)
+```bash
+# Connect to database
+psql -U postgres -d security_api
+
+# Verify tables
+\dt
+
+# Check users
+SELECT * FROM "user";
+
+# Check roles
+SELECT * FROM "role";
+
+# Exit
+\q
+```
+
+For PostgreSQL setup details, see [POSTGRESQL_SETUP.md](./POSTGRESQL_SETUP.md)
 
 ## Troubleshooting
 
