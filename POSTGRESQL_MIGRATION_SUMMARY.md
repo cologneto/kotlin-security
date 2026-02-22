@@ -127,7 +127,7 @@ java -jar app.jar --spring.profiles.active=prod
 | Driver | `org.postgresql.Driver` | PostgreSQL JDBC driver |
 | Username | `postgres` | Default user |
 | Password | `postgres` | Default password |
-| Dialect | `PostgreSQL10Dialect` | Hibernate dialect |
+| Dialect | `PostgreSQLDialect` | Hibernate dialect |
 
 ### Connection Pool
 
@@ -422,4 +422,3 @@ For help, refer to:
 **Status**: 🚀 Ready for Development & Production
 
 The API is now fully configured for PostgreSQL and ready to be deployed to production environments!
-

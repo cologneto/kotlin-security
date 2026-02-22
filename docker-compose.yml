@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: security-api-postgres
+    environment:
+      POSTGRES_DB: security_api
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_INITDB_ARGS: "-c shared_preload_libraries=pg_stat_statements"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - security-api-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d security_api"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # pgAdmin for database management (optional)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: security-api-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - security-api-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  security-api-network:
+    driver: bridge
+
+# Usage:
+# docker-compose up -d          # Start containers
+# docker-compose down           # Stop containers
+# docker-compose logs -f        # View logs
+# docker-compose ps             # Show running containers
+#
+# Access:
+# - PostgreSQL: localhost:5432
+# - pgAdmin: http://localhost:5050
+#   Email: admin@example.com
+#   Password: admin
+#
+# After starting, connect to PostgreSQL:
+# psql -U postgres -d security_api -h localhost
+

@@ -120,7 +120,7 @@ spring.datasource.password=postgres
 # spring.datasource.password=secure_password_here
 
 # JPA/Hibernate Configuration
-spring.jpa.database-platform=org.hibernate.dialect.PostgreSQL10Dialect
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=false
 spring.jpa.properties.hibernate.format_sql=true
@@ -137,7 +137,7 @@ spring.jpa.properties.hibernate.order_updates=true
 | spring.datasource.username | postgres | Database user |
 | spring.datasource.password | postgres | Database password |
 | spring.jpa.hibernate.ddl-auto | update | Auto-create/update schema |
-| spring.jpa.database-platform | PostgreSQL10Dialect | PostgreSQL dialect for Hibernate |
+| spring.jpa.database-platform | PostgreSQLDialect | PostgreSQL dialect for Hibernate |
 | spring.jpa.properties.hibernate.jdbc.batch_size | 20 | Batch insert/update size for performance |
 
 ### DDL Options

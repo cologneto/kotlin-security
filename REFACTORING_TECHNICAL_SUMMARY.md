@@ -55,7 +55,7 @@ spring.datasource.url=jdbc:postgresql://localhost:5432/security_api
 spring.datasource.driverClassName=org.postgresql.Driver
 spring.datasource.username=postgres
 spring.datasource.password=postgres
-spring.jpa.database-platform=org.hibernate.dialect.PostgreSQL10Dialect
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.properties.hibernate.jdbc.batch_size=20
 spring.jpa.properties.hibernate.order_inserts=true
@@ -66,7 +66,7 @@ spring.jpa.properties.hibernate.order_updates=true
 
 | Setting | H2 | PostgreSQL |
 |---------|----|-----------| 
-| Dialect | H2Dialect | PostgreSQL10Dialect |
+| Dialect | H2Dialect | PostgreSQLDialect |
 | DDL Strategy | create-drop | update |
 | Connection Pool | Basic | HikariCP (20 max) |
 | Batch Size | N/A | 20 |
@@ -464,4 +464,3 @@ The Security API is now fully configured for PostgreSQL and ready for enterprise
 - ✅ Ready to deploy
 
 **All systems go! 🚀**
-
